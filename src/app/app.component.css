@@ -1,0 +1,11 @@
+.titleelement{
+    margin-left: 50px;
+    cursor: pointer;
+    padding: 10px;
+}
+.titleelement:hover{
+    color: black;
+    background-color: rgb(247, 230, 230);
+    padding: 10px;
+    border-radius: 5px;
+}

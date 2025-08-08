@@ -1,0 +1,174 @@
+
+
+<div class="main-container">
+  <mat-sidenav-container class="sidenav-container">
+    <mat-sidenav mode="side" opened class="sidenav">
+      <mat-nav-list>
+        <mat-list-item (click)="getdata('user')">Users</mat-list-item>
+        <mat-list-item (click)="getdata('contact')">Contacts</mat-list-item>
+        <mat-list-item (click)="getdata('site')">Sites</mat-list-item>
+        <mat-list-item (click)="getdata('product')">Products</mat-list-item>
+      </mat-nav-list>
+    </mat-sidenav>
+
+    <mat-sidenav-content class="content">
+      <div class="toolbar">
+        <mat-form-field appearance="outline" class="search-field">
+          <mat-label>Search</mat-label>
+          <input matInput placeholder="Search..." />
+        </mat-form-field>
+        <button mat-raised-button color="primary">Search</button>
+      </div>
+
+      <!-- USER TABLE -->
+      <ng-container *ngIf="selectedType === 'user'">
+        <div style="display:flex;">
+          <div style="width: 80%;">
+        <h2>Users</h2>
+          </div>
+          <div style="width: 20%;">
+        <button mat-raised-button style="float: right;" (click)="Createoption()" color="accent">Create</button>
+          </div>
+        </div>
+        <table mat-table [dataSource]="users" class="mat-elevation-z8 full-width-table">
+          <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef>Name</th>
+            <td mat-cell *matCellDef="let element">{{ element.name }}</td>
+          </ng-container>
+          <ng-container matColumnDef="age">
+            <th mat-header-cell *matHeaderCellDef>Age</th>
+            <td mat-cell *matCellDef="let element">{{ element.age }}</td>
+          </ng-container>
+          <ng-container matColumnDef="role">
+            <th mat-header-cell *matHeaderCellDef>Role</th>
+            <td mat-cell *matCellDef="let element">{{ element.role }}</td>
+          </ng-container>
+          <ng-container matColumnDef="mailid">
+            <th mat-header-cell *matHeaderCellDef>Email</th>
+            <td mat-cell *matCellDef="let element">{{ element.mailid }}</td>
+          </ng-container>
+          <ng-container matColumnDef="phonumber">
+            <th mat-header-cell *matHeaderCellDef>Phone</th>
+            <td mat-cell *matCellDef="let element">{{ element.phonumber }}</td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="['name', 'age', 'role', 'mailid', 'phonumber']"></tr>
+          <tr mat-row *matRowDef="let row; columns: ['name', 'age', 'role', 'mailid', 'phonumber'];"></tr>
+        </table>
+      </ng-container>
+
+         <!-- contact TABLE -->
+      <ng-container *ngIf="selectedType === 'contact'">
+        <div style="display:flex;">
+          <div style="width: 80%;">
+        <h2>Contacts</h2>
+          </div>
+          <div style="width: 20%;">
+        <button mat-raised-button style="float: right;" (click)="Createoption()" color="accent">Create</button>
+          </div>
+        </div>
+        <table mat-table [dataSource]="users" class="mat-elevation-z8 full-width-table">
+          <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef>Name</th>
+            <td mat-cell *matCellDef="let element">{{ element.name }}</td>
+          </ng-container>
+          <ng-container matColumnDef="age">
+            <th mat-header-cell *matHeaderCellDef>Age</th>
+            <td mat-cell *matCellDef="let element">{{ element.age }}</td>
+          </ng-container>
+          <ng-container matColumnDef="role">
+            <th mat-header-cell *matHeaderCellDef>Role</th>
+            <td mat-cell *matCellDef="let element">{{ element.role }}</td>
+          </ng-container>
+          <ng-container matColumnDef="mailid">
+            <th mat-header-cell *matHeaderCellDef>Email</th>
+            <td mat-cell *matCellDef="let element">{{ element.mailid }}</td>
+          </ng-container>
+          <ng-container matColumnDef="phonumber">
+            <th mat-header-cell *matHeaderCellDef>Phone</th>
+            <td mat-cell *matCellDef="let element">{{ element.phonumber }}</td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="['name', 'age', 'role', 'mailid', 'phonumber']"></tr>
+          <tr mat-row *matRowDef="let row; columns: ['name', 'age', 'role', 'mailid', 'phonumber'];"></tr>
+        </table>
+      </ng-container>
+         <!-- Sites TABLE -->
+      <ng-container *ngIf="selectedType === 'site'">
+        <div style="display:flex;">
+          <div style="width: 80%;">
+        <h2>Sites</h2>
+          </div>
+          <div style="width: 20%;">
+        <button mat-raised-button style="float: right;" (click)="Createoption()" color="accent">Create</button>
+          </div>
+        </div>
+        <table mat-table [dataSource]="users" class="mat-elevation-z8 full-width-table">
+          <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef>Name</th>
+            <td mat-cell *matCellDef="let element">{{ element.name }}</td>
+          </ng-container>
+          <ng-container matColumnDef="age">
+            <th mat-header-cell *matHeaderCellDef>Age</th>
+            <td mat-cell *matCellDef="let element">{{ element.age }}</td>
+          </ng-container>
+          <ng-container matColumnDef="role">
+            <th mat-header-cell *matHeaderCellDef>Role</th>
+            <td mat-cell *matCellDef="let element">{{ element.role }}</td>
+          </ng-container>
+          <ng-container matColumnDef="mailid">
+            <th mat-header-cell *matHeaderCellDef>Email</th>
+            <td mat-cell *matCellDef="let element">{{ element.mailid }}</td>
+          </ng-container>
+          <ng-container matColumnDef="phonumber">
+            <th mat-header-cell *matHeaderCellDef>Phone</th>
+            <td mat-cell *matCellDef="let element">{{ element.phonumber }}</td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="['name', 'age', 'role', 'mailid', 'phonumber']"></tr>
+          <tr mat-row *matRowDef="let row; columns: ['name', 'age', 'role', 'mailid', 'phonumber'];"></tr>
+        </table>
+      </ng-container>
+         <!-- product TABLE -->
+      <ng-container *ngIf="selectedType === 'product'">
+        <div style="display:flex;">
+          <div style="width: 80%;">
+        <h2>Products</h2>
+          </div>
+          <div style="width: 20%;">
+        <button mat-raised-button style="float: right;" (click)="Createoption()" color="accent">Create</button>
+          </div>
+        </div>
+        <table mat-table [dataSource]="users" class="mat-elevation-z8 full-width-table">
+          <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef>Name</th>
+            <td mat-cell *matCellDef="let element">{{ element.name }}</td>
+          </ng-container>
+          <ng-container matColumnDef="age">
+            <th mat-header-cell *matHeaderCellDef>Age</th>
+            <td mat-cell *matCellDef="let element">{{ element.age }}</td>
+          </ng-container>
+          <ng-container matColumnDef="role">
+            <th mat-header-cell *matHeaderCellDef>Role</th>
+            <td mat-cell *matCellDef="let element">{{ element.role }}</td>
+          </ng-container>
+          <ng-container matColumnDef="mailid">
+            <th mat-header-cell *matHeaderCellDef>Email</th>
+            <td mat-cell *matCellDef="let element">{{ element.mailid }}</td>
+          </ng-container>
+          <ng-container matColumnDef="phonumber">
+            <th mat-header-cell *matHeaderCellDef>Phone</th>
+            <td mat-cell *matCellDef="let element">{{ element.phonumber }}</td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="['name', 'age', 'role', 'mailid', 'phonumber']"></tr>
+          <tr mat-row *matRowDef="let row; columns: ['name', 'age', 'role', 'mailid', 'phonumber'];"></tr>
+        </table>
+      </ng-container>
+    </mat-sidenav-content>
+  </mat-sidenav-container>
+</div>
+
+<footer class="app-footer">
+  <p>© 2025 Your Company. All rights reserved.</p>
+</footer>
